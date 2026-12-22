@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Home sections */
 .about { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 7vw, 112px); align-items: center; padding-block: var(--gap); }
 .about figure { margin: 0; }
-.about__portrait img { width: 100%; }
+.about__portrait img, .about__portrait video { display: block; width: 100%; height: auto; }
 .about h2 { margin-bottom: .7em; }
 .about__text { max-width: 36em; }
 .lead { font-size: 1.5rem; line-height: 1.42; }

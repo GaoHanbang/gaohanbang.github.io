@@ -22,7 +22,14 @@ redirect_from:
 
 <section class="about wrap">
   <figure class="about__portrait">
-    <img src="{{ img }}portrait.jpg" width="1000" height="1250" alt="Hanbang Gao presenting his research on human-cable collision management at a conference">
+    <video id="portrait" src="{{ img }}portrait-talk.mp4" poster="{{ img }}portrait-talk.jpg" width="800" height="1000" autoplay muted loop playsinline preload="metadata" role="img" aria-label="Hanbang Gao presenting his thesis work, pointing to a large screen that shows a cable-driven robot"></video>
+    <script>
+      (function () {
+        var v = document.getElementById('portrait');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.pause(); }
+        v.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+      })();
+    </script>
   </figure>
   <div class="about__text">
     <h2>About me</h2>
