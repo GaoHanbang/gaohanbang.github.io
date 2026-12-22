@@ -50,9 +50,9 @@ redirect_from:
     {% assign papers = site.publications | where: "category", "manuscripts" | sort: "date" | reverse %}
     {% for post in papers limit:3 %}
     <a class="tile" href="{{ base_path }}{{ post.url }}">
-      <span class="tile__img"><img src="{{ img }}{{ post.still }}" alt="" loading="lazy"></span>
+      <span class="tile__img"><img src="{{ img }}{{ post.art | default: post.still }}" alt="" loading="lazy"></span>
       <h3>{{ post.title }}</h3>
-      <span class="tile__meta">{{ post.venue | replace: " (Under review)", "" }}, {% if post.status == 'Under Review' %}under review{% else %}{{ post.date | date: "%Y" }}{% endif %}</span>
+      <span class="tile__meta">{{ post.venue | replace: " (Under review)", "" }}, {% if post.status %}{{ post.status | downcase }}{% else %}{{ post.date | date: "%Y" }}{% endif %}</span>
     </a>
     {% endfor %}
   </div>

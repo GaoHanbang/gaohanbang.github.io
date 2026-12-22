@@ -15,7 +15,7 @@ permalink: /publications/
     <div>
       <h3><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h3>
       <p>{{ post.authors | replace: 'H. Gao', '<strong>H. Gao</strong>' }}</p>
-      <p class="entry__venue">{{ post.venue | replace: " (Under review)", "" | replace: ", Under review)", ")" }}, {% if post.status == 'Under Review' %}under review{% else %}{{ post.date | date: "%Y" }}{% endif %}</p>
+      <p class="entry__venue">{{ post.venue | replace: " (Under review)", "" | replace: ", Under review)", ")" }}, {% if post.status %}{{ post.status | downcase }}{% else %}{{ post.date | date: "%Y" }}{% endif %}</p>
       <p class="links">
         {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}
         {% if post.slidesurl %}<a href="{{ post.slidesurl }}">Slides</a>{% endif %}

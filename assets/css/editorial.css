@@ -213,7 +213,6 @@ details[open] summary::after { content: "–"; }
   .about, .trio, .split, .entry, .course, .capability, .capability:nth-of-type(even), .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .capability:nth-of-type(even) .capability__img { order: 0; }
   .lead { font-size: 1.35rem; }
-  .tile__img img { aspect-ratio: 3 / 2; }
   .trio { gap: 44px; }
   .split img { min-height: 0; }
   .vision canvas { height: auto; aspect-ratio: 5 / 4; }
