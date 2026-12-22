@@ -11,11 +11,16 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { set(false); btn.focus(); }
   });
-  var hero = document.querySelector('.hero');
-  if (hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) {
-      document.body.classList.toggle('past-hero', !e[0].isIntersecting);
-    }, { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
+  // Over the dark hero the masthead is transparent. It turns white just before the title slides under it.
+  var title = document.querySelector('.hero h1');
+  if (title) {
+    var update = function () {
+      var near = title.getBoundingClientRect().top < head.offsetHeight + 24;
+      document.body.classList.toggle('past-hero', window.scrollY > 0 && near);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
   }
 })();
 

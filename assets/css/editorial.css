@@ -44,9 +44,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .masthead {
   position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  padding: 20px var(--gutter) 0; transition: background .35s, color .35s, border-color .35s;
+  padding: 20px var(--gutter) 0; transition: background .2s, color .2s, border-color .2s;
 }
-.masthead a { text-decoration: none; }
+/* No colour transition of their own: it would lag behind the masthead and leave the links pale. */
+.masthead a { text-decoration: none; transition: border-color .2s; }
 .masthead__name { grid-column: 2; display: block; padding: 9px 0; --wordmark-gold: var(--thread); }
 .wordmark { display: block; width: 300px; height: auto; overflow: visible; }
 .masthead__name:hover { color: inherit; }
@@ -58,7 +59,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .masthead__nav a:hover, .masthead__nav a[aria-current] { border-color: var(--thread); color: inherit; }
 .has-hero .masthead { position: fixed; inset: 0 0 auto; }
 .has-hero:not(.past-hero):not(.menu-open) .masthead { background: transparent; color: #fff; border-color: transparent; }
-.has-hero:not(.past-hero) .masthead a:hover { color: var(--thread-light); }
+.has-hero:not(.past-hero):not(.menu-open) .masthead a:hover { color: var(--thread-light); }
 .has-hero:not(.past-hero):not(.menu-open) .masthead__name { --wordmark-gold: var(--thread-light); }
 .has-hero:not(.past-hero):not(.menu-open) .masthead a.masthead__name:hover { color: inherit; }
 
@@ -210,6 +211,7 @@ details[open] summary::after { content: "–"; }
   body { font-size: 1.1875rem; }
   .masthead { padding-block: 10px; }
   .wordmark { width: clamp(132px, calc(100vw - 210px), 260px); }
+  .wordmark path { stroke-width: 26; } /* its thin strokes fade at this size */
   .masthead__toggle { display: block; }
   .masthead__nav { display: none; position: fixed; inset: 62px 0 0; background: var(--paper); padding: 24px var(--gutter); overflow: auto; }
   .menu-open { overflow: hidden; }
@@ -226,5 +228,6 @@ details[open] summary::after { content: "–"; }
   .arms-pick { top: 14px; bottom: auto; }
   .vision__text { position: static; transform: none; width: auto; padding: 40px var(--gutter) 56px; }
 }
+@media (hover: none) { .masthead a:hover { color: inherit !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 @media print { .masthead, .footer, .page-next, .hero canvas { display: none; } }
