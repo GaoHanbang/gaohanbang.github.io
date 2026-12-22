@@ -58,16 +58,34 @@ document.querySelectorAll('[data-cv]').forEach(function (b) {
   });
   var slack = [0, 0, 0, 0, 0, 0, 0, 0];
 
-  /* At most two cables may be slack at once: the platform stays held by the other six.
-     A touched cable waits until a released one is taut again before it lets go. */
-  var MAX_SLACK = 2, released = [];
+  /* Cables let go when touched and, now and then, by themselves. At most two are slack at
+     once, so the other six always hold the platform. A touch comes before a cable that let
+     go by itself: that one is pulled taut first, then the touched cable is released. */
+  var MAX_SLACK = 2, REACH = 22, released = [], loose = [], nextLoose = 1.2, waiting = false;
+  function letGo() {
+    loose = loose.filter(function (o) { return o.until > t; });
+    if (still || t < nextLoose) return;
+    var count = Math.random() < 0.5 ? 1 : 2, free = [0, 1, 2, 3, 4, 5, 6, 7].filter(function (i) { return slack[i] < 0.02; });
+    while (count-- && free.length) {
+      loose.push({ i: free.splice(Math.floor(Math.random() * free.length), 1)[0], until: t + 1.3 + Math.random() * 1.2 });
+    }
+    nextLoose = t + 4 + Math.random() * 1.5;
+  }
+  /* Returns the cables that should be slack now */
   function release(ends) {
-    var near = ends.map(function (e, i) { return { i: i, d: pointer ? dist(pointer, e[0], e[1]) : 1e9 }; })
-      .filter(function (o) { return o.d < 16; }).sort(function (a, b) { return a.d - b.d; });
-    var touched = near.map(function (o) { return o.i; });
-    released = released.filter(function (i) { return touched.indexOf(i) >= 0 || slack[i] > 0.02; });
-    touched.forEach(function (i) { if (released.length < MAX_SLACK && released.indexOf(i) < 0) released.push(i); });
-    return touched;
+    letGo();
+    var want = ends.map(function (e, i) { return { i: i, d: pointer ? dist(pointer, e[0], e[1]) : 1e9 }; })
+      .filter(function (o) { return o.d < REACH; }).sort(function (a, b) { return a.d - b.d; })
+      .map(function (o) { return o.i; });
+    if (want.length) { loose = []; nextLoose = t + 2.5; }
+    else want = loose.map(function (o) { return o.i; });
+    released = released.filter(function (i) { return want.indexOf(i) >= 0 || slack[i] > 0.02; });
+    waiting = false;
+    want.forEach(function (i) {
+      if (released.indexOf(i) >= 0) return;
+      if (released.length < MAX_SLACK) released.push(i); else waiting = true;
+    });
+    return want;
   }
 
   function P(p) {
@@ -105,11 +123,11 @@ document.querySelectorAll('[data-cv]').forEach(function (b) {
       line(P([a[0], 0, a[1]]), P([a[0], 3, a[1]]), steel + (a[1] ? 0.24 : 0.42) + ')', 1);
     }
     var ends = anchors.map(function (a, n) { return [P(a), body(attach[n])]; });
-    var touched = release(ends);
+    var want = release(ends);
     for (i = 0; i < 8; i++) {
       var p = ends[i][0], q = ends[i][1];
-      var hit = released.indexOf(i) >= 0 && touched.indexOf(i) >= 0;
-      slack[i] += ((hit ? 1 : 0) - slack[i]) * Math.min(1, dt * (hit ? 9 : 2.6));
+      var hit = released.indexOf(i) >= 0 && want.indexOf(i) >= 0;
+      slack[i] += ((hit ? 1 : 0) - slack[i]) * Math.min(1, dt * (hit ? (pointer ? 9 : 4) : waiting ? 8 : 2));
       if (released.indexOf(i) < 0) slack[i] = 0;
       var s = slack[i], sag = s * Math.hypot(q[0] - p[0], q[1] - p[1]) * 0.22;
       g.strokeStyle = 'rgba(' + Math.round(222 + 33 * s) + ',' + Math.round(192 + 50 * s) + ',' + Math.round(140 + 80 * s) + ',' + (0.72 + 0.28 * s) + ')';
