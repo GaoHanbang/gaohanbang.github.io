@@ -1,7 +1,7 @@
 {% include base_path %}
 <header class="masthead">
   <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  <a class="masthead__name" href="{{ base_path }}/">{{ site.title }}</a>
+  <a class="masthead__name" href="{{ base_path }}/" aria-label="{{ site.title }}">{% include wordmark.html %}</a>
   <a class="masthead__contact" href="mailto:{{ site.author.email }}">Contact</a>
   <nav id="site-nav" class="masthead__nav" aria-label="Main">
     <ul>

@@ -47,7 +47,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: 20px var(--gutter) 0; transition: background .35s, color .35s, border-color .35s;
 }
 .masthead a { text-decoration: none; }
-.masthead__name { grid-column: 2; font-size: 1.95rem; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
+.masthead__name { grid-column: 2; display: block; padding: 9px 0; --wordmark-gold: var(--thread); }
+.wordmark { display: block; width: 300px; height: auto; overflow: visible; }
+.masthead__name:hover { color: inherit; }
 .masthead__toggle { display: none; justify-self: start; padding: 12px 0; }
 .masthead__contact { grid-column: 3; justify-self: end; padding: 12px 0; }
 .masthead__nav { grid-column: 1 / -1; }
@@ -57,6 +59,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .has-hero .masthead { position: fixed; inset: 0 0 auto; }
 .has-hero:not(.past-hero):not(.menu-open) .masthead { background: transparent; color: #fff; border-color: transparent; }
 .has-hero:not(.past-hero) .masthead a:hover { color: var(--thread-light); }
+.has-hero:not(.past-hero):not(.menu-open) .masthead__name { --wordmark-gold: var(--thread-light); }
+.has-hero:not(.past-hero):not(.menu-open) .masthead a.masthead__name:hover { color: inherit; }
 
 /* Hero */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--night); color: #fff; overflow: hidden; }
@@ -202,7 +206,7 @@ details[open] summary::after { content: "–"; }
 @media (max-width: 820px) {
   body { font-size: 1.1875rem; }
   .masthead { padding-block: 10px; }
-  .masthead__name { font-size: 1.6rem; }
+  .wordmark { width: clamp(132px, calc(100vw - 210px), 260px); }
   .masthead__toggle { display: block; }
   .masthead__nav { display: none; position: fixed; inset: 62px 0 0; background: var(--paper); padding: 24px var(--gutter); overflow: auto; }
   .menu-open { overflow: hidden; }
