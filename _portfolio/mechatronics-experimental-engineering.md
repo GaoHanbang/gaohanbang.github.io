@@ -1,6 +1,7 @@
 ---
 title: "Mechatronics & Experimental Engineering"
 collection: portfolio
+still: "mechatronics.jpg"
 permalink: /portfolio/mechatronics-experimental-engineering/
 excerpt: "Mechatronics experimentation and end-to-end experimental workflows for robotic systems."
 ---

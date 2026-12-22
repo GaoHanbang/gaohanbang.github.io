@@ -1,6 +1,7 @@
 ---
 title: "Mechanical Design & Digital Engineering"
 collection: portfolio
+still: "design.jpg"
 permalink: /portfolio/mechanical-design-digital-engineering/
 excerpt: "Mechanical modelling and simulation with modern 3D engineering tools."
 ---

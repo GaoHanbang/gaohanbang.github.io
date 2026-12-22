@@ -1,0 +1,80 @@
+---
+layout: default
+permalink: /
+title: "About me"
+hero: true
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% include base_path %}
+{% assign img = base_path | append: "/images/editorial/" %}
+
+<section class="hero" id="cable-hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero__text">
+    <h1>Enabling large-scale robots to treat people as collaborators, not merely as safety concerns.</h1>
+    <p>Postdoctoral researcher in robotics, Mines&nbsp;Paris&nbsp;–&nbsp;PSL</p>
+    <a class="cta" href="{{ base_path }}/publications/">Research &amp; publications</a>
+  </div>
+  <p class="hero__hint" aria-hidden="true">Touch a cable</p>
+</section>
+
+<section class="about wrap">
+  <figure class="about__portrait">
+    <img src="{{ img }}portrait.jpg" width="1000" height="1250" alt="Hanbang Gao presenting his research on human-cable collision management at a conference">
+  </figure>
+  <div class="about__text">
+    <h2>About me</h2>
+    <p class="lead">I am a postdoctoral researcher at the <a href="https://www.caor.minesparis.psl.eu/">Centre for Robotics (CAOR)</a>, Mines Paris – PSL, working with Prof. Fabien Moutarde on Vision-Language-Action (VLA) policies and latent world models (JEPA) for dexterous robotic manipulation.</p>
+    <p>I defended my Ph.D. in robotics on 8 July 2026 at <a href="https://www.ec-nantes.fr/english-version">École Centrale de Nantes</a>, where I conducted my research at the <a href="https://www.ls2n.fr/annuaire/Hanbang%20GAO/">Laboratoire des Sciences du Numérique de Nantes (LS2N)</a> under the supervision of Dr. <a href="https://scholar.google.fr/citations?user=IiBLzvgAAAAJ&amp;hl=fr">Stéphane Caro</a> and Dr. <a href="https://scholar.google.com/citations?user=JzYkhbUAAAAJ&amp;hl=en">Christine Chevallereau</a>.</p>
+    <p>I received my Bachelor of Engineering degree in Automation from Beijing Institute of Technology, and completed the European Advanced Robotics Master's programme at École Centrale de Nantes (2020–2022).</p>
+    <p>Outside academia, my interests include tennis, rock climbing, and reading. I am also a certified diver and polyglot.</p>
+  </div>
+</section>
+
+<section class="vision">
+  <img src="{{ img }}vision.jpg" width="1920" height="870" alt="Hanbang Gao resting his hand on a cable of the CRAFT cable-driven robot during an experiment">
+  <div class="vision__text">
+    <h2>How can robots be safer, smarter, and more controllable when they truly share space with people?</h2>
+    <p>A robot should understand, distinguish, and respond to human physical contact — treating a person not as an obstacle to avoid, but as a collaborator to work with.</p>
+  </div>
+</section>
+
+<section class="wrap research">
+  <header class="section-head">
+    <h2>Research</h2>
+    <p>My doctoral work, <em>“Management of Physical Human–Robot Interaction in Cable-Driven Parallel Robots,”</em> addresses both unintentional collisions and intentional collaboration, combining model-based methods, signal processing, and learning-based approaches for robust contact detection, identification, and interaction management.</p>
+  </header>
+  <div class="trio">
+    {% assign papers = site.publications | where: "category", "manuscripts" | sort: "date" | reverse %}
+    {% for post in papers limit:3 %}
+    <a class="tile" href="{{ base_path }}{{ post.url }}">
+      <span class="tile__img"><img src="{{ img }}{{ post.still }}" alt="" loading="lazy"></span>
+      <h3>{{ post.title }}</h3>
+      <span class="tile__meta">{{ post.venue | replace: " (Under review)", "" }}, {% if post.status == 'Under Review' %}under review{% else %}{{ post.date | date: "%Y" }}{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="center"><a class="cta" href="{{ base_path }}/publications/">All publications</a></p>
+</section>
+
+<section class="split">
+  <img src="{{ img }}teaching.jpg" width="1500" height="1000" loading="lazy" alt="Students spell out the name Hanbang Gao in Lego on a FANUC pick-and-place platform">
+  <div class="split__text">
+    <h2>Teaching</h2>
+    <p>During my PhD, I also completed 280 hours of teaching in both French and English, spanning mechanical design, computer science, and the simulation and experimental operation of robots.</p>
+    <p>From September 2025 to August 2026, I served as a Temporary Teaching and Research Associate (ATER) at <a href="https://www.univ-nantes.fr/hanbang-gao">Nantes Université</a>, teaching undergraduate and graduate engineering students with full responsibility from lectures to exams.</p>
+    <a class="cta" href="{{ base_path }}/teaching/">Courses and photographs</a>
+  </div>
+</section>
+
+<section class="cv-strip wrap">
+  <h2>Curriculum vitae</h2>
+  <ul>
+    <li><a href="{{ base_path }}/files/CV_Hanbang_io_en.pdf">English</a></li>
+    <li><a href="{{ base_path }}/files/CV_Hanbang_io_fr.pdf" lang="fr">Français</a></li>
+    <li><a href="{{ base_path }}/files/CV_Hanbang_io_cn.pdf" lang="zh">中文</a></li>
+    <li><a href="{{ base_path }}/files/CV_Hanbang_io_jp.pdf" lang="ja">日本語</a></li>
+  </ul>
+</section>

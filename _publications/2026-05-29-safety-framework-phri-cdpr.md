@@ -1,6 +1,7 @@
 ---
 title: "A Safety Framework for Collaborative Human–Robot Interaction in Cable-Driven Parallel Robots"
 collection: publications
+still: "tro.jpg"
 category: manuscripts
 permalink: /publication/2026-05-29-safety-framework-phri-cdpr
 authors: "H. Gao, C. Chevallereau, S. Caro"

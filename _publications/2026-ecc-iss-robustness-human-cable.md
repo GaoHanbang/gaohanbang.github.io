@@ -1,6 +1,7 @@
 ---
 title: "Input-to-State Robustness Control for Human–Cable Interaction in Cable-Driven Parallel Robots"
 collection: publications
+still: "ecc.jpg"
 category: conferences
 permalink: /publication/2026-ecc-iss-robustness-human-cable
 authors: "R. Keskin, H. Gao, C. Chevallereau, S. Caro"

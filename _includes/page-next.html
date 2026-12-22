@@ -1,0 +1,13 @@
+{% include base_path %}
+{% assign nav = site.data.navigation.main %}
+{% assign next_page = nil %}
+{% for link in nav %}
+  {% if link.url == page.url %}
+    {% if forloop.last %}{% assign next_page = nav[0] %}{% else %}{% assign next_page = nav[forloop.index] %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% if next_page %}
+<nav class="page-next" aria-label="Next page">
+  <a href="{{ base_path }}{{ next_page.url }}"><span class="label">Continue to</span><span class="page-next__title">{{ next_page.title }}</span></a>
+</nav>
+{% endif %}

@@ -1,31 +1,30 @@
 ---
 layout: compress
 ---
-
 {% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="{{ site.locale | slice: 0,2 }}">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include seo.html %}
+    <link href="{{ base_path }}/feed.xml" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+    <link rel="shortcut icon" href="{{ base_path }}/images/favicon.ico">
+    <meta name="theme-color" content="{% if page.hero %}#0c1322{% else %}#ffffff{% endif %}">
+    <link rel="preload" href="{{ base_path }}/assets/fonts/editorial/garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/editorial.css">
+    {% if page.collection == 'publications' %}
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    {% endif %}
   </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
+  <body{% if page.hero %} class="has-hero"{% endif %}>
+    <a class="skip" href="#main">Skip to content</a>
     {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
+    <main id="main">
+      {{ content }}
+    </main>
+    {% include page-next.html %}
+    {% include footer.html %}
+    <script src="{{ base_path }}/assets/js/editorial.js" defer></script>
   </body>
 </html>

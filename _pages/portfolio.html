@@ -1,14 +1,25 @@
 ---
 layout: archive
 title: "Capabilities"
+lead: "I build and validate robotic systems through a combination of mechatronics experimentation, mechanical design and digital engineering, and emerging perception/learning skills."
 permalink: /portfolio/
-author_profile: true
 ---
-
 {% include base_path %}
-
-
 {% for post in site.portfolio %}
-  {% include archive-single.html %}
+{% if post.still %}
+<section class="capability">
+  <a class="capability__img" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}/images/editorial/{{ post.still }}" alt=""></a>
+  <div>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.excerpt }}</p>
+    <a class="cta" href="{{ base_path }}{{ post.url }}">Read more</a>
+  </div>
+</section>
+{% else %}
+<section class="capability capability--text">
+  <h2>{{ post.title }}</h2>
+  <p>{{ post.excerpt }}</p>
+  <a class="cta" href="{{ base_path }}{{ post.url }}">Read more</a>
+</section>
+{% endif %}
 {% endfor %}
-
