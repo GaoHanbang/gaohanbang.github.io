@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero p { color: #c3cce0; margin-bottom: 1em; }
 .hero .cta { border-color: var(--thread-light); }
 .hero .cta:hover { color: var(--thread-light); }
-.hero__hint { position: absolute; right: var(--gutter); bottom: 26px; margin: 0; font-style: italic; font-size: 1.05rem; color: #93a0bd; }
+.hero__hint { position: absolute; right: var(--gutter); bottom: 26px; margin: 0; font-style: italic; font-size: .88rem; color: #93a0bd; }
 @media (max-width: 900px) { .hero__hint { display: none; } }
 
 /* Home sections */
