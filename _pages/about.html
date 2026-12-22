@@ -29,8 +29,10 @@ redirect_from:
         function last() { v.currentTime = v.duration || 1e4; }
         function toEnd() { if (v.readyState) { last(); } else { v.addEventListener('loadedmetadata', last, { once: true }); } }
         function play() { v.currentTime = 0; var p = v.play(); if (p) { p.catch(toEnd); } }
-        v.addEventListener('click', function () { if (v.paused || v.ended) { play(); } });
+        function again() { if (v.paused || v.ended) { play(); } }
+        v.addEventListener('click', again);
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { toEnd(); return; }
+        v.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { again(); } });
         var seen = new IntersectionObserver(function (e) {
           if (e[e.length - 1].isIntersecting) { seen.disconnect(); play(); }
         }, { threshold: 0.5 });
