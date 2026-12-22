@@ -67,7 +67,7 @@
   }
 
   /* Three pieces of choreography. u runs through 2 pi in one cycle. */
-  var EYE = [-0.86, -0.2, 0.4], RING = 0.085, DOME = 0.3, DOME_C = [0, -0.16, 0];
+  var EYE = [-0.86, -0.2, 0.4], RING = 0.02125, DOME = 0.3, DOME_C = [0, -0.16, 0];
   function domePoint(az, el) {
     var n = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)];
     return { n: n, p: add(DOME_C, n, DOME) };
@@ -75,20 +75,20 @@
   var scenes = {
     /* A ring drawn back and forth along a taut thread */
     thread: {
-      view: 0.36, bases: [frameAt(-0.5, 0.2, 0), frameAt(0.56, 0.2, 0)], tools: ['grip', 'grip'], len: [0.175, 0.175], roll: [Math.PI, -Math.PI / 2], seed: [[-0.649, -1.193, -1.514, -1.575, 1.546, 0.054], [1.121, -1.556, 1.970, -0.196, 2.562, -1.388]],
+      view: 0.27, bases: [frameAt(-0.5, 0.2, 0), frameAt(0.56, 0.2, 0)], tools: ['grip', 'grip'], len: [0.175, 0.175], roll: [Math.PI, -Math.PI / 2], seed: [[-0.649, -1.193, -1.514, -1.575, 1.546, 0.054], [1.121, -1.556, 1.970, -0.196, 2.562, -1.388]],
       at: function (u, roll) {
         var end = [0.26 + 0.02 * Math.sin(u), -0.2, 0.3 + 0.015 * Math.sin(2 * u)];
         var s = 0.58 + 0.145 * Math.sin(3 * u), c = add(add(EYE, sub(end, EYE), s), [0, 0, 0.03]);
         var lean = unit([-0.35 + 0.18 * Math.sin(u), 0.3, 1]);
         return { end: end, touch: c, axis: unit(sub(end, EYE)), centre: add(c, lean, RING), lean: lean,
-          goals: [goal(add(c, lean, 2 * RING - 0.008), [-lean[0], -lean[1], -lean[2]], roll[0]), goal(end, [-1, -0.12, -0.12], roll[1])] };
+          goals: [goal(add(c, lean, 2 * RING - 0.004), [-lean[0], -lean[1], -lean[2]], roll[0]), goal(end, [-1, -0.12, -0.12], roll[1])] };
       }
     },
     /* One arm presents the ring, the other works round it with a felt bob */
     bob: {
       view: -0.12, bases: [frameAt(-0.58, 0.15, 0), frameAt(0.58, 0.15, 0)], tools: ['grip', 'bob'], len: [0.175, 0.2], roll: [Math.PI / 2, Math.PI * 5 / 6], seed: [[1.655, -1.573, 1.959, -0.386, 0.084, 1.571], [-1.887, -1.400, -1.784, -1.140, 0.713, 0.551]],
       at: function (u, roll) {
-        var c = [-0.02, -0.2, 0.34 + 0.02 * Math.sin(u)], R = 0.13, tw = 0.35 * Math.sin(u);
+        var c = [-0.02, -0.2, 0.34 + 0.02 * Math.sin(u)], R = 0.065, tw = 0.35 * Math.sin(u);
         var ax = [Math.sin(tw), -Math.cos(tw), 0.0], side = [Math.cos(tw), Math.sin(tw), 0];
         var a = 0.65 + 0.5 * Math.sin(2 * u), n = add([side[0] * Math.cos(a), side[1] * Math.cos(a), 0], [0, 0, 1], Math.sin(a));
         return { centre: c, axis: ax, side: side, R: R, angle: a, touch: add(c, n, R),
@@ -207,8 +207,8 @@
     });
   }
   /* Openwork ring. bright(i, n) gives the polish of each part */
-  function ring(o, axis, start, r, wide, bright) {
-    var n = 24, b = cross(axis, start);
+  function ring(o, axis, start, r, wide, n, bright) {
+    var b = cross(axis, start);
     function at(i, side) {
       var t = i / n * 2 * Math.PI;
       return P(add(add(add(o, start, r * Math.cos(t)), b, r * Math.sin(t)), axis, side * wide / 2));
@@ -222,11 +222,11 @@
       });
     })(i);
   }
-  function glint(p, a) {
+  function glint(p, a, size) {
     var c = P(p);
     put(-9, function () {
       for (var i = 0; i < 4; i++) {
-        var t = i * Math.PI / 4 + 0.3, l = (i % 2 ? 5 : 10) * (0.7 + 0.3 * Math.sin(clock * 9 + i)) * a;
+        var t = i * Math.PI / 4 + 0.3, l = (i % 2 ? 0.5 : 1) * size * (0.7 + 0.3 * Math.sin(clock * 9 + i)) * a;
         stroke([[c[0] - l * Math.cos(t), c[1] - l * Math.sin(t)], [c[0] + l * Math.cos(t), c[1] + l * Math.sin(t)]], 'rgba(255,240,214,.8)', 1);
       }
     });
@@ -253,8 +253,8 @@
       });
       var down = [-s.lean[0], -s.lean[1], -s.lean[2]];
       var ax = unit(add(s.axis, s.lean, -dot(s.axis, s.lean)));
-      ring(s.centre, ax, down, RING, 0.04, function (i, n) { return Math.pow(Math.max(0, Math.cos((i + 0.5) / n * 2 * Math.PI)), 3); });
-      glint(s.touch, pace);
+      ring(s.centre, ax, down, RING, 0.011, 14, function (i, n) { return Math.pow(Math.max(0, Math.cos((i + 0.5) / n * 2 * Math.PI)), 3); });
+      glint(s.touch, pace, 3.5);
     },
     bob: function (s, dt) {
       var n = 24, here = s.angle / (2 * Math.PI) * n;
@@ -262,8 +262,8 @@
         var d = Math.abs(((i + 0.5 - here + n * 1.5) % n) - n / 2);
         worn[i] = Math.min(1, Math.max(0, (worn[i] || 0) - dt * 0.09) + (d < 1.3 ? dt * 5 * pace : 0));
       }
-      ring(s.centre, [-s.axis[0], -s.axis[1], -s.axis[2]], s.side, s.R, 0.05, function (i) { return worn[i] || 0; });
-      glint(s.touch, pace);
+      ring(s.centre, [-s.axis[0], -s.axis[1], -s.axis[2]], s.side, s.R, 0.025, 24, function (i) { return worn[i] || 0; });
+      glint(s.touch, pace, 8);
     },
     dome: function (s, dt) {
       var c = P(DOME_C), rim = circle(DOME_C, [0, 0, 1], DOME, 60).map(P), shell = rim.slice(), i, j, l;
@@ -285,8 +285,10 @@
     }
   };
 
+  /* The scenes follow one another, ten seconds each, with a short fade between them */
+  var ORDER = Object.keys(scenes), TURN = 10, FADE = 0.7, turnTime = 0;
   function pick(n) {
-    name = scenes[n] ? n : 'thread'; scene = scenes[name]; worn = []; threadLine = null;
+    name = n; scene = scenes[name]; worn = []; threadLine = null;
     var s = scene.at(u, scene.roll), s0 = scene.at(0, scene.roll);
     q = scene.seed.map(function (v, i) { var a = v.slice(); ik(scene.bases[i], a, s0.goals[i], scene.len[i], 40); return a; });
     for (var k = 1; k <= 40; k++) { s = scene.at(u * k / 40, scene.roll); q.forEach(function (a, i) { ik(scene.bases[i], a, s.goals[i], scene.len[i], 6); }); }
@@ -296,7 +298,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var wide = W > 820, room = wide ? W * 0.56 : W * 0.96;
+    var wide = W > 820, room = wide ? W * 0.545 : W * 0.96;
     S = Math.min(room / 2.02, H / 1.12); cx = wide ? W * 0.97 - S * 0.98 : W / 2; cy = H * (wide ? 0.47 : 0.5);
   }
   function near(p, a, b) {
@@ -322,6 +324,9 @@
     raf = 0;
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     clock += dt; u = (u + dt * 0.42 * pace) % (2 * Math.PI);
+    turnTime += dt;
+    if (turnTime >= TURN) { turnTime = 0; pick(ORDER[(ORDER.indexOf(name) + 1) % ORDER.length]); }
+    cv.style.opacity = Math.min(1, turnTime / FADE, (TURN - turnTime) / FADE);
     draw(dt); if (visible && !still) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -330,19 +335,6 @@
   });
   ['pointerleave', 'pointercancel'].forEach(function (n) { root.addEventListener(n, function () { pointer = null; }); });
   window.addEventListener('resize', function () { size(); draw(0); });
-  size(); pick(root.dataset.scene); draw(0);
+  size(); pick(ORDER[0]); draw(0);
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible && !still) kick(); }).observe(root);
-
-  /* Local preview only: buttons to compare the three scenes */
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-    var bar = document.createElement('div'); bar.className = 'arms-pick';
-    Object.keys(scenes).forEach(function (n, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'ABC'[i]; b.setAttribute('aria-pressed', n === name);
-      b.addEventListener('click', function () {
-        pick(n); draw(0); bar.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
-      });
-      bar.appendChild(b);
-    });
-    root.appendChild(bar);
-  }
 })();

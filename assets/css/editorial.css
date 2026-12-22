@@ -79,9 +79,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .lead { font-size: 1.5rem; line-height: 1.42; }
 .vision { position: relative; background: var(--night); color: #fff; }
 .vision canvas { display: block; width: 100%; height: clamp(520px, 82vh, 860px); touch-action: pan-y; }
-.arms-pick { position: absolute; right: var(--gutter); bottom: 22px; display: flex; gap: 6px; }
-.arms-pick button { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; font: inherit; cursor: pointer; }
-.arms-pick button[aria-pressed="true"] { border-color: var(--thread-light); color: var(--thread-light); }
 .vision__text { position: absolute; z-index: 1; left: var(--gutter); top: 50%; transform: translateY(-50%); width: min(31rem, 39vw); }
 .vision h2 { margin-bottom: .6em; }
 .vision p { margin: 0; color: #dfe4ee; }
@@ -216,7 +213,6 @@ details[open] summary::after { content: "–"; }
   .trio { gap: 44px; }
   .split img { min-height: 0; }
   .vision canvas { height: auto; aspect-ratio: 5 / 4; }
-  .arms-pick { top: 14px; bottom: auto; }
   .vision__text { position: static; transform: none; width: auto; padding: 40px var(--gutter) 56px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
