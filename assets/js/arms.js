@@ -67,7 +67,7 @@
   }
 
   /* Three pieces of choreography. u runs through 2 pi in one cycle. */
-  var EYE = [-0.86, -0.2, 0.4], RING = 0.02125, DOME = 0.3, DOME_C = [0, -0.16, 0];
+  var EYE = [-0.86, -0.2, 0.4], RING = 0.0283, DOME = 0.3, DOME_C = [0, -0.16, 0];
   function domePoint(az, el) {
     var n = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)];
     return { n: n, p: add(DOME_C, n, DOME) };
@@ -253,7 +253,7 @@
       });
       var down = [-s.lean[0], -s.lean[1], -s.lean[2]];
       var ax = unit(add(s.axis, s.lean, -dot(s.axis, s.lean)));
-      ring(s.centre, ax, down, RING, 0.011, 14, function (i, n) { return Math.pow(Math.max(0, Math.cos((i + 0.5) / n * 2 * Math.PI)), 3); });
+      ring(s.centre, ax, down, RING, 0.014, 14, function (i, n) { return Math.pow(Math.max(0, Math.cos((i + 0.5) / n * 2 * Math.PI)), 3); });
       glint(s.touch, pace, 3.5);
     },
     bob: function (s, dt) {
