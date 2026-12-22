@@ -111,7 +111,7 @@ redirect_from:
 
 </div>
 
-I am a postdoctoral researcher at the Centre for Robotics (CAOR), Mines Paris – PSL, working on Vision-Language-Action (VLA) policies and latent world models (JEPA) for dexterous robotic manipulation. I defended my Ph.D. in robotics on 8 July 2026 at [École Centrale de Nantes](https://www.ec-nantes.fr/english-version), where I conducted my research at the [Laboratoire des Sciences du Numérique de Nantes (LS2N)](https://www.ls2n.fr/annuaire/Hanbang%20GAO/).
+I am a postdoctoral researcher at the [Centre for Robotics (CAOR)](https://www.caor.minesparis.psl.eu/), Mines Paris – PSL, working with Prof. Fabien Moutarde on Vision-Language-Action (VLA) policies and latent world models (JEPA) for dexterous robotic manipulation. I defended my Ph.D. in robotics on 8 July 2026 at [École Centrale de Nantes](https://www.ec-nantes.fr/english-version), where I conducted my research at the [Laboratoire des Sciences du Numérique de Nantes (LS2N)](https://www.ls2n.fr/annuaire/Hanbang%20GAO/) under the supervision of Dr. [Stéphane Caro](https://scholar.google.fr/citations?user=IiBLzvgAAAAJ&hl=fr) and Dr. [Christine Chevallereau](https://scholar.google.com/citations?user=JzYkhbUAAAAJ&hl=en).
 
 During my PhD, I also completed 280 hours of [teaching]({{ "/teaching/" | relative_url }}) in both French and English, spanning mechanical design, computer science, and the simulation and experimental operation of robots. From September 2025 to August 2026, I served as a Temporary Teaching and Research Associate (ATER) at [Nantes Université](https://www.univ-nantes.fr/hanbang-gao), teaching undergraduate and graduate engineering students with full responsibility from lectures to exams.
 
@@ -119,7 +119,7 @@ During my PhD, I also completed 280 hours of [teaching]({{ "/teaching/" | relati
   <p><span class="q">How can robots be safer, smarter, and more controllable when they truly share space with people?</span> A robot should understand, distinguish, and respond to human physical contact — treating a person not as an obstacle to avoid, but as a collaborator to work with.</p>
 </div>
 
-This question drives my research. My doctoral work, *"Management of Physical Human–Robot Interaction in Cable-Driven Parallel Robots,"* supervised by Dr. [Stéphane Caro](https://scholar.google.fr/citations?user=IiBLzvgAAAAJ&hl=fr) and Dr. [Christine Chevallereau](https://scholar.google.com/citations?user=JzYkhbUAAAAJ&hl=en), pursues it in cable-driven parallel robots (CDPRs) — addressing both unintentional collisions and intentional collaboration, and combining model-based methods, signal processing, and learning-based approaches for robust contact detection, identification, and interaction management. You can read more on my [research and publications]({{ "/publications/" | relative_url }}) page.
+This question drives my research. My doctoral work, *"Management of Physical Human–Robot Interaction in Cable-Driven Parallel Robots,"* pursues it in cable-driven parallel robots (CDPRs) — addressing both unintentional collisions and intentional collaboration, and combining model-based methods, signal processing, and learning-based approaches for robust contact detection, identification, and interaction management. You can read more on my [research and publications]({{ "/publications/" | relative_url }}) page.
 
 I received my Bachelor of Engineering degree in Automation from Beijing Institute of Technology, and completed the European Advanced Robotics Master's programme at École Centrale de Nantes (2020–2022).
 
