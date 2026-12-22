@@ -24,11 +24,11 @@ author:
   avatar           : "sky2.png"
   name             : "Hanbang Gao"
   pronouns         : # example: "she/her"  
-  bio              : "PhD Candidate in Robotics"
-  location         : "Nantes, France"
-  employer         : "École Centrale de Nantes"
+  bio              : "Postdoctoral Researcher in Robotics"
+  location         : "Paris, France"
+  employer         : "Mines Paris – PSL"
   uri              : # URL
-  email            : "hanbang.gao@ls2n.fr" 
+  email            : "hanbang.gao@minesparis.psl.eu" 
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile

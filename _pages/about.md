@@ -94,13 +94,13 @@ redirect_from:
 
 <div class="about-hero">
   <span class="lead">Enabling large-scale robots to treat people as collaborators, not merely as safety concerns.</span>
-  <span class="sub">Ph.D. candidate in robotics · École Centrale de Nantes · soon to be Dr. (July 2026)</span>
+  <span class="sub">Postdoctoral researcher in robotics · Mines Paris – PSL</span>
 </div>
 
 <div class="about-stats">
   <div class="stat"><span class="num">5</span><span class="lab">Publications &amp; preprints</span></div>
   <div class="stat"><span class="num">280 h</span><span class="lab">Teaching (FR / EN)</span></div>
-  <div class="stat"><span class="num">July 2026</span><span class="lab">Thesis defense</span></div>
+  <div class="stat"><span class="num">July 2026</span><span class="lab">Ph.D. defended</span></div>
 </div>
 
 <div class="about-links">
@@ -111,9 +111,9 @@ redirect_from:
 
 </div>
 
-I am a Ph.D. candidate in robotics at [École Centrale de Nantes](https://www.ec-nantes.fr/english-version), conducting my research at the [Laboratoire des Sciences du Numérique de Nantes (LS2N)](https://www.ls2n.fr/annuaire/Hanbang%20GAO/). My doctoral thesis manuscript is complete and I will defend this July — soon to be Dr. Gao.
+I am a postdoctoral researcher at the Centre for Robotics (CAOR), Mines Paris – PSL, working on Vision-Language-Action (VLA) policies and latent world models (JEPA) for dexterous robotic manipulation. I defended my Ph.D. in robotics on 8 July 2026 at [École Centrale de Nantes](https://www.ec-nantes.fr/english-version), where I conducted my research at the [Laboratoire des Sciences du Numérique de Nantes (LS2N)](https://www.ls2n.fr/annuaire/Hanbang%20GAO/).
 
-During my PhD, I have also completed 280 hours of [teaching]({{ "/teaching/" | relative_url }}) in both French and English, spanning mechanical design, computer science, and the simulation and experimental operation of robots. Since 1 September 2025, I have served as a Temporary Teaching and Research Associate (ATER) at [Nantes Université](https://www.univ-nantes.fr/hanbang-gao), teaching undergraduate and graduate engineering students with full responsibility from lectures to exams.
+During my PhD, I also completed 280 hours of [teaching]({{ "/teaching/" | relative_url }}) in both French and English, spanning mechanical design, computer science, and the simulation and experimental operation of robots. From September 2025 to August 2026, I served as a Temporary Teaching and Research Associate (ATER) at [Nantes Université](https://www.univ-nantes.fr/hanbang-gao), teaching undergraduate and graduate engineering students with full responsibility from lectures to exams.
 
 <div class="about-vision" markdown="0">
   <p><span class="q">How can robots be safer, smarter, and more controllable when they truly share space with people?</span> A robot should understand, distinguish, and respond to human physical contact — treating a person not as an obstacle to avoid, but as a collaborator to work with.</p>
