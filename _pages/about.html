@@ -22,12 +22,19 @@ redirect_from:
 
 <section class="about wrap">
   <figure class="about__portrait">
-    <video id="portrait" src="{{ img }}portrait-talk.mp4" poster="{{ img }}portrait-talk.jpg" width="800" height="1000" autoplay muted loop playsinline preload="metadata" role="img" aria-label="Hanbang Gao presenting his thesis work, pointing to a large screen that shows a cable-driven robot"></video>
+    <video id="portrait" src="{{ img }}portrait-defence.mp4" poster="{{ img }}portrait-defence.jpg" width="800" height="1000" muted playsinline preload="auto" role="img" aria-label="Hanbang Gao presenting at his thesis defence, one arm raised towards the screen"></video>
     <script>
       (function () {
         var v = document.getElementById('portrait');
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.pause(); }
-        v.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+        function last() { v.currentTime = v.duration || 1e4; }
+        function toEnd() { if (v.readyState) { last(); } else { v.addEventListener('loadedmetadata', last, { once: true }); } }
+        function play() { v.currentTime = 0; var p = v.play(); if (p) { p.catch(toEnd); } }
+        v.addEventListener('click', function () { if (v.paused || v.ended) { play(); } });
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { toEnd(); return; }
+        var seen = new IntersectionObserver(function (e) {
+          if (e[e.length - 1].isIntersecting) { seen.disconnect(); play(); }
+        }, { threshold: 0.5 });
+        seen.observe(v);
       })();
     </script>
   </figure>
