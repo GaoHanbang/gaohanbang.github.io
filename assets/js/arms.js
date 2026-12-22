@@ -286,9 +286,26 @@
   };
 
   /* The scenes follow one another, ten seconds each, with a short fade between them */
-  var ORDER = Object.keys(scenes), TURN = 10, FADE = 0.7, turnTime = 0;
+  var ORDER = Object.keys(scenes), TURN = 10, FADE = 0.7, turnTime = 0, held = false;
+  /* Visitors can choose a scene: it then stays until its button is pressed again */
+  var LABELS = { thread: 'Polishing a ring along a thread', bob: 'Polishing a ring with a rotary tool', dome: 'Polishing a curved surface with both arms' };
+  var bar = document.createElement('div'), buttons = {};
+  bar.className = 'arms-pick'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Choose an animation');
+  ORDER.forEach(function (n, i) {
+    var b = buttons[n] = document.createElement('button');
+    b.type = 'button'; b.textContent = 'ABC'[i]; b.title = LABELS[n]; b.setAttribute('aria-label', 'ABC'[i] + ': ' + LABELS[n]);
+    b.addEventListener('click', function () {
+      if (n === name) held = !held; else { held = true; pick(n); }
+      turnTime = Math.min(FADE, turnTime); cv.style.opacity = 1; mark(); draw(0);
+    });
+    bar.appendChild(b);
+  });
+  root.appendChild(bar);
+  function mark() {
+    ORDER.forEach(function (n) { buttons[n].setAttribute('aria-pressed', n === name); buttons[n].classList.toggle('is-held', held && n === name); });
+  }
   function pick(n) {
-    name = n; scene = scenes[name]; worn = []; threadLine = null;
+    name = n; scene = scenes[name]; mark(); worn = []; threadLine = null;
     var s = scene.at(u, scene.roll), s0 = scene.at(0, scene.roll);
     q = scene.seed.map(function (v, i) { var a = v.slice(); ik(scene.bases[i], a, s0.goals[i], scene.len[i], 40); return a; });
     for (var k = 1; k <= 40; k++) { s = scene.at(u * k / 40, scene.roll); q.forEach(function (a, i) { ik(scene.bases[i], a, s.goals[i], scene.len[i], 6); }); }
@@ -324,7 +341,7 @@
     raf = 0;
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     clock += dt; u = (u + dt * 0.42 * pace) % (2 * Math.PI);
-    turnTime += dt;
+    if (!held || turnTime < FADE) turnTime += dt;
     if (turnTime >= TURN) { turnTime = 0; pick(ORDER[(ORDER.indexOf(name) + 1) % ORDER.length]); }
     cv.style.opacity = Math.min(1, turnTime / FADE, (TURN - turnTime) / FADE);
     draw(dt); if (visible && !still) kick();
